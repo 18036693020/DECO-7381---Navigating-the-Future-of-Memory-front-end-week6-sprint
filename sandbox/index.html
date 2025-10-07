@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>The Memory Therapist — Video</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/video-gate.css" />
+</head>
+<body>
+  <!-- 黑畫面 + 中央播放鍵 -->
+  <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card" role="document">
+      <h1 id="gate-title">Clarification of unconfortable and leaving the game</h1>
+    </div>
+    <button
+      id="playBtn"
+      type="button"
+      class="btn gate-btn"
+      aria-label="Acknowledge and continue"
+      data-target="partA.html"
+    >Acknowledged</button>
+    <div id="status" aria-live="polite" class="status"></div>
+  </div>
+
+  <!-- 影片鋪滿畫面 -->
+  <video id="vid" preload="metadata" playsinline poster="poster.jpg">
+    <source src="assets/demo.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- 結束轉場（淡出到黑，顯示 Loading） -->
+  <div id="handoff" aria-hidden="true">
+    <div class="handoff-inner" role="status" aria-live="assertive">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="handoff-text">Entering Part A…</p>
+      <button id="skipBtn" type="button" class="skip-btn" aria-label="Skip transition and continue">
+        Skip
+      </button>
+    </div>
+  </div>
+
+  <noscript>
+    JavaScript is required to play the video.
+    <p><a href="partA.html">Skip video and open Part A</a></p>
+  </noscript>
+
+  <script src="js/video-gate.js"></script>
+</body>
+</html>

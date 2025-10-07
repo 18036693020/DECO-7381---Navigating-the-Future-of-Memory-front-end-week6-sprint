@@ -1,0 +1,131 @@
+html, body { height: 100%; margin: 0; background: #000; color: #fff; }
+
+/* 黑畫面「起始門」 */
+#gate {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.96);
+  z-index: 3;
+}
+
+.gate-card {
+  background: #fff;
+  color: #1f1f1f;
+  width: min(90vw, 360px);
+  min-height: 220px;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+#gate-title {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+}
+
+.btn {
+  padding: 12px 30px;
+  font-size: 1.1em;
+  font-family: "Manrope", sans-serif;
+  font-weight: 500;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #d4a574, #c19660);
+  color: #2c1810;
+  cursor: url('../assets/img/bottom.png'), pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.5px;
+  border: 1px solid #b8956a;
+  min-width: 120px;
+  text-transform: none;
+}
+
+.btn:hover {
+  background: linear-gradient(145deg, #e6b885, #d4a574);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  border-color: #a88759;
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(255, 215, 0, 0.45);
+  outline-offset: 3px;
+}
+
+.gate-btn {
+  padding-inline: 42px;
+  border-radius: 32px;
+  font-weight: 600;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+#status {
+  min-height: 1em;
+  font: 400 14px/1.2 system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", Arial;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* 影片鋪滿（允許做亮度淡出） */
+#vid {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100vh;
+  object-fit: cover; background: #000;
+  transition: filter 900ms ease; /* 結尾柔和暗下去 */
+}
+
+/* 結束轉場（黑底、置中 Loading） */
+#handoff {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: rgba(0,0,0,0); /* 初始透明 */
+  opacity: 0; pointer-events: none;
+  z-index: 4;
+  transition: background 600ms ease, opacity 600ms ease;
+}
+#handoff.show {
+  background: rgba(0,0,0,0.88);
+  opacity: 1; pointer-events: auto;
+}
+.handoff-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+/* 小圓圈 */
+.spinner {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.25);
+  border-top-color: #fff;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.handoff-text { margin: 0; font: 500 16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans",Arial; color: #eee; }
+
+/* Skip 按鈕 */
+.skip-btn {
+  margin-top: 4px;
+  font: 600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans",Arial;
+  padding: 8px 12px; border-radius: 999px;
+  border: 1px solid #555; background: #161616; color: #fff; cursor: pointer;
+}
+.skip-btn:focus { outline: 3px solid rgba(255,255,255,.35); outline-offset: 2px; }
+
+/* noscript */
+noscript {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  text-align: center; background: #000; z-index: 5;
+}

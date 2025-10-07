@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Part E</title>
+
+  <link rel="stylesheet" href="css/sceneE1.css">
+  <link rel="stylesheet" href="css/sceneE2.css">
+  <link rel="stylesheet" href="css/sceneE3.css">
+</head>
+<body>
+
+  <!-- Scene E1: 展示完整故事 + 表情包 -->
+  <section id="sceneE1" class="scene active">
+    <div class="story-container">
+      <img src="assets/img/desk_background_clean_3.png" alt="" class="bg">
+      <div class="scroll-text" id="storyText">
+        <!-- 一段段文字逐行出现，配合表情包 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene E2: 黑屏思考 -->
+  <section id="sceneE2" class="scene">
+    <div class="thoughts">
+      <p class="line">How do you think about xx’s now life?</p>
+      <p class="line">Has she/he become happier?</p>
+      <p class="line">Are you satisfied with the treatment?</p>
+    </div>
+  </section>
+
+  <!-- Scene E3: 世界结局 -->
+  <section id="sceneE3" class="scene">
+    <div class="ending">
+      <h2>Utopia of Forgetting</h2>
+      <p>
+        A tranquil world where sorrow is gone and smiles remain.<br>
+        No one remembers war, grief, or mistakes.<br>
+        Peace thrives — yet history fades into silence.<br>
+        No one knows what was lost, only that it feels light.
+      </p>
+    </div>
+  </section>
+
+  <script src="js/sceneE1.js"></script>
+  <script src="js/sceneE2.js"></script>
+  <script src="js/sceneE3.js"></script>
+  <script>
+    // 顺序控制：E1 → E2 → E3
+    window.addEventListener('DOMContentLoaded', () => {
+      Scenes.sceneE1.init(() => {
+        Scenes.sceneE2.init(() => {
+          Scenes.sceneE3.init();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

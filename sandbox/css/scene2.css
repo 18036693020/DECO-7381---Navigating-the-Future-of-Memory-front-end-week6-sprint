@@ -1,0 +1,44 @@
+/* scene2.css - 問候場景樣式 */
+
+#scene2 {
+  position: relative;
+  background: url("../assets/img/2background.png") no-repeat center center / cover;
+  /* 让整个场景看起来可点击 */
+  cursor: pointer;
+}
+
+/* 可选：若你没有全局高度控制，可取消注释保证全屏可点 */
+/* #scene2 { min-height: 100dvh; } */
+
+.typewriter {
+  font-family: "Cinzel", serif;
+  font-weight: 500;
+  font-size: 2.2em;
+  text-align: center;
+  opacity: 0;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  line-height: 1.4;
+  letter-spacing: 1px;
+  position: relative;
+  top: -100px; /* 調整這個值可以讓文字往上移動 */
+}
+
+.typewriter.type-effect {
+  animation: typewriterEffect 6s steps(60, end) forwards;
+}
+
+@keyframes typewriterEffect {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,106 @@
+/* ===== Scene 10 專用 ===== */
+
+#scene10 {
+  /* 桌面背景 */
+  background: url("../assets/img/7background.png") center/cover no-repeat;
+}
+
+/* 羊皮紙 */
+#scene10 .parchment {
+  position: relative;
+  width: 600px;
+  min-height: 700px;
+  padding: 2em;
+  background: url("../assets/img/paper.png") center/cover no-repeat;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+/* 標題字色固定深咖啡色（避免被全域覆蓋） */
+#scene10 .parchment h3 {
+  margin: 0;
+  line-height: 1.3;
+  color: #2b241b;
+  font-family: "Cinzel", serif;
+}
+
+/* Scene10 輸入框（無邊框、淡底、陰影） */
+#scene10 .text-box {
+  width: 90%;
+  min-height: 430px;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 12px;
+  margin: 1.5em auto 0;
+  display: block;
+  color: #2b241b;
+  background: rgba(255,255,255,0.12);            /* 很淡的底 */
+  border: none;                                   /* 不要線 */
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px rgba(43,36,27,0.08),          /* 超淡內緣，不是實線 */
+    0 1px 4px rgba(0,0,0,0.08);                   /* 柔陰影 */
+  white-space: pre-wrap;
+  resize: none;
+  outline: none;
+  caret-color: #2b241b;
+  position: relative;
+  z-index: 1;
+}
+#scene10 .text-box[hidden] {
+  display: none !important;
+}
+#scene10 .text-box:focus {
+  background: rgba(255,255,255,0.2);
+  box-shadow:
+    inset 0 0 0 1px rgba(43,36,27,0.12),
+    0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* SIGN 印章（右下角）— 只用 CSS 背景圖 */
+#scene10 .seal {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 120px;
+  height: 120px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  background: url("../assets/img/stamp1.png") center/contain no-repeat;
+  z-index: 2;
+}
+
+/* SIGN 文字 */
+#scene10 .seal-text {
+  position: absolute;
+  font-size: 16px;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Cinzel", serif;
+  font-weight: bold;
+  color: #3b2a14;
+  pointer-events: none;
+}
+
+/* 蓋章縮放動畫（JS 會在點擊時加 .stamp-anim） */
+#scene10 .seal.stamp-anim { animation: stamp .3s ease-out; }
+@keyframes stamp {
+  0%   { transform: scale(1.5); opacity: .6; }
+  70%  { transform: scale(.9);  opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* 確保啟用場景置中（覆蓋 global 的 display:none） */
+#scene10.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contract { color:#c40000; font-weight:600; outline:none; border-bottom:1px dashed rgba(196,0,0,0.16); padding:0 2px; }
+.contract:focus { background: rgba(196,0,0,0.05); }
+#article { white-space:pre-wrap; }
+.highlight-red { color:#c40000; font-weight:700; }

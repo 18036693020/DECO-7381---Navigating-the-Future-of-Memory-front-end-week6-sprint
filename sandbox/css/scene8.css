@@ -1,0 +1,154 @@
+/* css/scene8.css */
+
+/* 場景7的背景 - 桌面圖 */
+#scene8.scene {
+    background-image: url("../assets/img/background6.2.png");
+    background-size: cover;
+    background-position: center;
+    position: relative; /* 新增此行，確保彈窗可以相對於它居中 */
+}
+
+/* 中間層：羊皮卷容器 */
+#scene8 .parchment-container {
+    width: 1500px;
+    height: 1500px;
+    background-image: url("../assets/img/parchment_vertical_overlay_tall.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute; /* 讓羊皮卷可以浮動在背景之上 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* 精確居中 */
+    z-index: 1; /* 位於背景之上 */
+}
+
+/* 兩個彈窗的通用樣式 */
+#scene8 .popup {
+    background-image: url("../assets/img/弹窗 1.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    border-radius: 0;
+    padding: 30px 40px;
+    width: 800px; /* 固定寬度，確保兩個彈窗大小一致 */
+    height: 400px; /* 固定高度 */
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    color: #333;
+    font-family: 'Manrope', sans-serif;
+    position: absolute; /* 讓彈窗可以浮動在羊皮卷之上 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* 居中於羊皮卷 */
+    z-index: 3; /* 高於所有背景和羊皮卷 */
+    
+    /* 初始狀態：隱藏且縮小 */
+    opacity: 0;
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    pointer-events: none;
+}
+
+/* 當彈窗具有 .show-popup 類別時顯示並播放動畫 */
+#scene8 .popup.show-popup {
+    animation: popup-appear 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+    pointer-events: auto;
+}
+
+/* 彈出動畫 */
+@keyframes popup-appear {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translate(-50%, -50%);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translate(-50%, -50%);
+    }
+}
+
+/* 彈窗內容容器，確保內容在背景圖片上方，並使用Flexbox進行垂直居中 */
+#scene8 .popup-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    gap: 40px;
+}
+
+/* 彈窗標題 */
+#scene8 .popup h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8em;
+    margin-bottom: 0;
+    color: #443224;
+}
+
+/* 任務列表 - 文字居中 */
+#scene8 .task-list {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+#scene8 .task-list p {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #222;
+}
+
+/* 按鈕樣式 */
+#scene8 .popup .btn {
+    margin-top: 0;
+}
+
+/* 關閉按鈕樣式 */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: #443224;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 10;
+}
+
+/* 隱藏彈窗的樣式 */
+.hidden {
+    opacity: 0 !important;
+    transform: scale(0.5) !important;
+    pointer-events: none !important;
+}
+/* 新增：Task 按鈕樣式 */
+.task-btn {
+    position: absolute;
+    top: 20%;
+    right: 30%;
+    width: 100px;
+    height: 40px;
+    background-color: #7a6344;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Manrope', sans-serif;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.2s ease-in-out;
+}
+
+.task-btn:hover {
+    transform: scale(1.05);
+}
+
+.task-btn.hidden {
+    display: none;
+}

@@ -1,0 +1,32 @@
+/* css/partB-overrides.css - Part B specific shared styles */
+
+.exit-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(#d8be86, #b99449);
+  color: #2c1810;
+  font-weight: 600;
+  cursor: url('../assets/img/bottom.png'), pointer;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+#scene10 .seal,
+#scene11 #waxSeal {
+  border: none;
+  background-color: transparent;
+}
+
+#scene11 #waxSeal {
+  font-size: 0;
+}

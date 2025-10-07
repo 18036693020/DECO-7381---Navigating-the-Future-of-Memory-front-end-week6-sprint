@@ -1,0 +1,156 @@
+/* ===== Scene 11 專用 ===== */
+
+#scene11 {
+  position: relative;
+  background: url("../assets/img/7background.png") center/cover no-repeat;
+}
+
+#scene11.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 羊皮紙 */
+#scene11 .parchment {
+  position: relative;
+  width: 600px;
+  min-height: 700px;
+  padding: 2em;
+  text-align: center;
+  background: url("../assets/img/paper.png") center/cover no-repeat;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  overflow: hidden;
+  transform-origin: top center;
+  will-change: transform, filter, box-shadow;
+}
+
+/* 標題 */
+#scene11 .parchment h3 {
+  margin: 0;
+  line-height: 1.3;
+  color: #2b241b;
+  font-family: "Cinzel", serif;
+}
+
+/* 顯示文字框 */
+#scene11 .text-box {
+  width: 90%;
+  min-height: 450px;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 12px;
+  margin: 1.5em auto 0;
+  display: block;
+  color: #2b241b;
+  background: rgba(255,255,255,0.12);
+  border: none;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px rgba(43,36,27,0.08),
+    0 1px 4px rgba(0,0,0,0.08);
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
+/* 蠟封（右下角，當作下一步按鈕） */
+#waxSeal {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 120px;
+  height: 120px;
+  border: none;
+  background-color: transparent;
+  font-size: 0;
+  background: url("../assets/img/stamp3.png") center/contain no-repeat;
+  cursor: pointer;
+}
+
+/* ------- 蓋章後動畫（Scene11） ------- */
+#scene11 .parchment.sealed {
+  /* 先 wobble 0.35s，接著發光 0.6s（可重疊），再向上收捲 1.2s（延遲 0.35s） */
+  animation:
+    paper-wobble 0.35s ease-out,
+    seal-flash 0.6s ease-out,
+    roll-up 1.2s 0.35s ease-in forwards;
+}
+
+/* 束帶（延遲出現） */
+#scene11 .parchment.sealed::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: center;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, #3e2414, #6b3d1f 35%, #8a5a2b 65%, #3e2414);
+  box-shadow: 0 0 8px rgba(0,0,0,0.35), inset 0 0 3px rgba(0,0,0,0.5);
+  opacity: 0;
+  animation: rope-in 0.45s 0.8s ease-out forwards;
+}
+
+@keyframes paper-wobble {
+  0%   { transform: perspective(800px) rotateX(0deg); }
+  30%  { transform: perspective(800px) rotateX(2deg); }
+  60%  { transform: perspective(800px) rotateX(-2deg); }
+  100% { transform: perspective(800px) rotateX(0deg); }
+}
+
+@keyframes seal-flash {
+  0%   { filter: brightness(1);   box-shadow: 0 0 20px rgba(0,0,0,0.4); }
+  50%  { filter: brightness(1.25); box-shadow: 0 0 26px rgba(255,235,168,0.55); }
+  100% { filter: brightness(1.05); box-shadow: 0 0 12px rgba(0,0,0,0.35); }
+}
+
+@keyframes roll-up {
+  0%   { transform: scaleY(1); }
+  100% { transform: scaleY(0.12); }
+}
+
+@keyframes rope-in {
+  0%   { transform: translateY(-50%) scaleX(0); opacity: 0; }
+  100% { transform: translateY(-50%) scaleX(1); opacity: 1; }
+}
+
+/* 專供 WebGL 路徑：只做 wobble / flash，不觸發 CSS 收卷 */
+#scene11 .parchment.wobble {
+  animation: paper-wobble 0.35s ease-out;
+}
+
+#scene11 .parchment.flash {
+  animation: seal-flash 0.6s ease-out;
+}
+
+#scene11 .parchment.tied::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: center;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, #5a3a22, #8a5a2b 35%, #b07a45 65%, #5a3a22);
+  box-shadow: 0 0 8px rgba(0,0,0,0.35), inset 0 0 3px rgba(0,0,0,0.5);
+  opacity: 0;
+  animation: rope-in 0.45s 0.8s ease-out forwards;
+}
+
+/* 在 WebGL 滾動期間隱藏文字與指標，避免重疊造成視覺混亂 */
+#scene11 .parchment.rolling .text-box {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* WebGL 播放時關閉 CSS 背景，避免「雙層紙張」 */
+#scene11 .parchment.bg-off {
+  background: none !important;
+}

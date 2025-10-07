@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Memory Therapist</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 模組化CSS載入 -->
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/scene1.css" />
+    <link rel="stylesheet" href="css/scene2.css" />
+    <link rel="stylesheet" href="css/scene3.css" />
+    <link rel="stylesheet" href="css/scene5.css" />
+    <link rel="stylesheet" href="css/scene6.css" />
+    <link rel="stylesheet" href="css/scene7.css" />
+    <link rel="stylesheet" href="css/scene8.css" />
+    <link rel="stylesheet" href="css/scene10.css" />
+    <link rel="stylesheet" href="css/scene11.css" />
+
+  </head>
+  <body>
+    <div class="game-container">
+
+      
+    <!-- Scene 1: Title Screen -->
+      <div class="scene scene1 active" id="scene1">
+        <h1 class="title">The Memory Therapist</h1>
+        <div class="input-container">
+          <input
+            type="text"
+            class="name-input"
+            id="playerName"
+            placeholder="Enter your name, Therapist."
+            maxlength="20"
+          />
+        </div>
+        <button class="btn" onclick="startGame()">Continue</button>
+      </div>
+
+    <!-- Scene 2: Greeting -->
+      <div class="scene scene2" id="scene2">
+        <div class="typewriter" id="greetingText">
+          Hello, <span id="playerNameDisplay"></span>.<br />
+          Welcome to The Memory Clinic
+        </div>
+      </div>
+
+      <!-- Scene 3: Foundation Cards -->
+      <div class="scene scene3" id="scene3">
+        <div class="cards-container">
+          <div class="memory-card">
+            <div class="card">
+              <div class="card-face card-front">
+                <img src="assets/img/Right.svg" alt="Memory is a Right" />
+              </div>
+              <div class="card-face card-back">
+                <div class="title">Memory is right.</div>
+                <div class="body">It records without mercy, holding truth in silence.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <div class="card">
+              <div class="card-face card-front">
+                <img src="assets/img/Resource.svg" alt="Memory is a Resource" />
+              </div>
+              <div class="card-face card-back">
+                <div class="title">Memory is resource.</div>
+                <div class="body">From its depths rise wisdom, power, and survival.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <div class="card">
+              <div class="card-face card-front">
+                <img src="assets/img/Responsibility.svg" alt="Memory is a Responsibility" />
+              </div>
+              <div class="card-face card-back">
+                <div class="title">Memory is responsibility.</div>
+                <div class="body">To bear it is to guard both past and future.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Scene 3 Overlay (Popup Transition) -->
+        <div class="s3-overlay" id="s3Overlay" aria-hidden="true">
+          <div class="dialogue-box">
+            <p><strong>Now tell me</strong><br/>Are you ready to start your journey?</p>
+            <button class="btn" id="s3ReadyBtn">Ready</button>
+          </div>
+          <div class="character" aria-hidden="true"></div>
+        </div>
+      </div>
+
+
+      <!-- Scene 5: Loading -->
+      <div class="scene scene5" id="scene5">
+        <div class="hourglass-container"></div>
+        <div class="loading-text">Other therapists are gathering...</div>
+      </div>
+
+      <!-- Scene 6: Client Appears -->
+      <div class="scene scene6 therapy-room" id="scene6">
+        <button class="exit-btn" onclick="showExitConfirm()">EXIT</button>
+        <div class="dialogue-box">
+        </div>
+        <button class="btn" onclick="nextScene()">Begin Session</button>
+      </div>
+      
+      <!-- Scene 7: Mission Objectives -->
+      <div class="scene scene7" id="scene7">
+          <div class="parchment-scroll-container">
+              <div class="parchment-content">
+                  <p id="typingText"></p>
+              </div>
+          </div>
+      </div>
+
+      <!-- Scene 8: Your Task -->
+      <div class="scene scene8 therapy-room" id="scene8">
+        <div class="parchment-container">
+          <button id="taskBtn" class="task-btn hidden" onclick="showMissionPopup()">Task</button>
+          
+          <!-- 第一個 popup -->
+          <div class="popup" id="missionPopup">
+            <button class="close-btn" onclick="closePopup()">&times;</button>
+            <div class="popup-content">
+              <h3>Group task:</h3>
+              <div class="task-list">
+                <p>1. Lift his happiness</p>
+                <p>2. Keep sadness steady</p>
+                <p>3. Calm his anxiety</p>
+              </div>
+              <button class="btn" onclick="showYourTaskPopup()">NOTED</button>
+            </div>
+          </div>
+
+          <!-- 第二個 popup -->
+          <div class="popup hidden" id="yourTaskPopup">
+            <button class="close-btn" onclick="closeYourTaskPopup()">&times;</button>
+            <div class="popup-content">
+              <h3>Your task:</h3>
+              <p><strong>You are responsible for the first 5 years.</strong></p>
+              <p style="font-size: 0.9em; margin-top: 15px">
+                Please collaborate with the other therapists at this stage to
+                achieve this instruction.<br />
+                Note: Choices made by other therapists in different phases may also
+                affect this outcome.
+              </p>
+              <!-- 修正：加上 id="notedButton" -->
+              <button class="btn" id="notedButton">NOTED</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    <!-- Scene 10 -->
+    <div id="scene10" class="scene active">
+      <button class="exit-btn" type="button" onclick="alert('Exit pressed!')">EXIT</button>
+
+      <div class="parchment">
+        <h3>The Client:<br>The Wounded Soldier</h3>
+
+        <!-- 讓文字成為「可編輯的初始值」，放在 textarea 內文 -->
+        <textarea id="narrativeInput" class="text-box" placeholder="User changes the narrative">He fought with courage when others fled, yet fate proved merciless.
+    Now he wanders as a fractured soul, bearing stories too heavy for his weary heart.
+    [[Every scar tells of sacrifice, every breath recalls the cost of survival.]]
+    The battlefield may have quieted, but the echoes of steel and cries of the fallen still cling to him.
+    [[His name, once spoken with pride, is now wrapped in silence, fading like smoke carried by the wind.]]
+    Though his wounds remain unhealed, his spirit endures, carrying the weight of a promise that cannot be forgotten.</textarea>
+
+        <!-- SIGN：右下角 -->
+        <div id="signBtn" class="seal">
+          <span class="seal-text">SIGN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 11 -->
+    <div id="scene11" class="scene">
+      <button class="exit-btn" type="button" onclick="alert('Exit pressed!')">EXIT</button>
+
+      <div class="parchment">
+        <h3>The Client:<br>The Wounded Soldier</h3>
+
+        <!-- 顯示文字 -->
+        <div id="sealedText" class="text-box"></div>
+
+        <!-- 蠟封：右下角，點擊可進入下一幕 -->
+        <div id="waxSeal" class="wax-seal"></div>
+      </div>
+    </div>
+
+    <script>window.API_BASE = 'http://localhost:3001';</script>
+    <script src="js/s1.js"></script>
+    <script src="js/s2.js"></script>
+    <script src="js/s3.js"></script>
+    <script src="js/s5.js"></script>
+    <script src="js/s6.js"></script>
+    <script src="js/s7.js"></script>
+    <script src="js/s8.js"></script>
+    <script src="js/s10.js" defer></script>
+    <script src="js/s11.js"></script>
+    <script src="js/main.js"></script>
+
+
+  </body>
+
+</html>

@@ -1,0 +1,106 @@
+/* Scene 5: Loading Screen */
+
+/* 关键：未激活时彻底隐藏且不拦截点击 */
+#scene5 {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+
+  position: absolute;   /* 占满屏但默认隐藏 */
+  inset: 0;
+  overflow: hidden;
+
+  /* 背景 */
+  background-color: #000;
+  background-image: url("../assets/img/5background.png");
+  background-size: cover;
+  background-position: center;
+
+  /* 居中布局（激活时生效） */
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;   /* 移动端也稳定 */
+}
+
+/* 只有加 .active 时才显示 */
+#scene5.active {
+  display: flex !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+
+/* 暗化遮罩，让文字更清晰 */
+#scene5::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+/* 加载内容容器（位于遮罩之上） */
+.loading-content {
+  position: relative;
+  z-index: 2;                 /* 高于遮罩 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+/* 沙漏图标容器 —— 不旋转，只作为定位盒子 */
+.hourglass-container {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(20px);
+}
+
+/* 实际的沙漏图片 —— 让图片自己围绕中心旋转 */
+.hourglass-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/img/sand.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center center;
+
+  /* 核心：围绕自身中心旋转 */
+  transform-origin: center center;
+  animation: spin 3s linear infinite;
+}
+
+/* 旋转动画 */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* 文字效果 */
+.loading-text {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8em;
+  font-weight: 500;
+  color: #f0f0f0;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 2;
+  line-height: 1.5;
+  animation: pulse-and-fade 3s ease-in-out infinite;
+}
+
+/* 细腻的脉冲淡入淡出 */
+@keyframes pulse-and-fade {
+  0%   { opacity: 0.8; transform: scale(1); }
+  50%  { opacity: 1;   transform: scale(1.05); }
+  100% { opacity: 0.8; transform: scale(1); }
+}

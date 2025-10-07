@@ -1,0 +1,15 @@
+#sceneE3 {
+  background: #000;
+  color: #fff;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center;
+  padding: 2rem;
+  font-family: 'Cinzel', serif;
+}
+.ending h2 { margin-bottom: 1rem; }
+.ending p {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all .8s ease;
+}
+.ending.show p { opacity: 1; transform: translateY(0); }

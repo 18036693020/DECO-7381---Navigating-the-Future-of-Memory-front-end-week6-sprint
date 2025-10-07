@@ -1,0 +1,269 @@
+// js/s10.js
+// 完整版（繁體中文註解）
+// 功能：從 Scene10 送 prompt 到後端（先 /api/pipeline/run，失敗時 fallback /api/osaurus/chat）
+// 並把原始輸入 + AI 生成結果合併顯示在 #sealedText，最後切換到 Scene11。
+// 與你的 HTML 結構相容：#scene10, #narrativeInput, #signBtn, #scene11, #sealedText, #waxSeal
+
+(function () {
+  'use strict';
+  console.log('[s10] script loaded');
+
+  // ---------- 可調整參數 ----------
+  // 若前端頁面與後端在不同 origin，可由 index.html 設定 window.API_BASE 或直接改底下預設
+  const API_BASE = window.API_BASE || 'http://localhost:3001';
+  const PIPELINE_PATH = '/api/pipeline/run';   // retrieval + generation（首選）
+  const OSAURUS_PATH  = '/api/osaurus/chat';   // fallback：純 generation
+  const TIMEOUT_MS = 45000; // fetch 超時（毫秒）
+
+  // ---------- DOM 元素 ----------
+  const signBtn = document.getElementById('signBtn');           // 右下 SIGN 按鈕 (div.seal)
+  const inputEl = document.getElementById('narrativeInput');    // textarea
+  const sealedEl = document.getElementById('sealedText');       // scene11 顯示結果區
+  const waxSeal = document.getElementById('waxSeal');           // scene11 的蠟封（點擊可跳場景）
+  const scene10 = document.getElementById('scene10');
+  const scene11 = document.getElementById('scene11');
+  // 可選的狀態提示 element（如果沒有，會暫時在 sealedEl 顯示）
+  const statusNote = document.getElementById('statusNote') || null;
+
+  console.log('[s10] elements:', { signBtn, inputEl, sealedEl, waxSeal, scene10, scene11, statusNote });
+
+  // ---------- 小工具函式 ----------
+  function setStatus(msg, isError = false) {
+    if (statusNote) {
+      statusNote.textContent = msg;
+      statusNote.style.color = isError ? '#b33' : '#444';
+    } else if (sealedEl) {
+      // 若沒有專門的 status 元素，暫時顯示在 sealedEl（開發用）
+      if (isError) sealedEl.textContent = 'ERROR: ' + msg;
+      else sealedEl.textContent = msg;
+    } else {
+      console.log('[s10 status]', msg);
+    }
+  }
+
+  // 優先呼叫全局 showScene（如果專案已有），否則使用簡易 fallback
+  function showScene(sceneNum) {
+    if (typeof window.showScene === 'function') {
+      try { window.showScene(sceneNum); return; } catch (e) { console.warn('[s10] global showScene failed', e); }
+    }
+    document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
+    let target = document.querySelector(`[data-scene="${sceneNum}"]`) || document.getElementById(`scene${sceneNum}`) || document.getElementById(String(sceneNum));
+    if (target) {
+      target.classList.add('active');
+      const focusable = target.querySelector('input,textarea,button,[tabindex]');
+      if (focusable) focusable.focus();
+    } else {
+      console.warn('[s10] showScene fallback: scene not found', sceneNum);
+    }
+  }
+
+  // 按鈕 UX：禁用/啟用
+  function disableSignBtn() {
+    if (!signBtn) return;
+    signBtn.classList.add('disabled');
+    signBtn.style.pointerEvents = 'none';
+    const lab = signBtn.querySelector('.seal-text');
+    if (lab) { lab.dataset._old = lab.textContent; lab.textContent = 'GENERATING...'; }
+  }
+  function enableSignBtn() {
+    if (!signBtn) return;
+    signBtn.classList.remove('disabled');
+    signBtn.style.pointerEvents = '';
+    const lab = signBtn.querySelector('.seal-text');
+    if (lab) lab.textContent = (lab.dataset && lab.dataset._old) ? lab.dataset._old : 'SIGN';
+  }
+
+  // fetch 並支援 timeout，回傳 { ok, status, json, text }
+  async function fetchWithTimeout(url, opts = {}, timeoutMs = TIMEOUT_MS) {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), timeoutMs);
+    opts.signal = controller.signal;
+    try {
+      const res = await fetch(url, opts);
+      clearTimeout(id);
+      const text = await res.text();
+      try {
+        const json = JSON.parse(text);
+        return { ok: res.ok, status: res.status, json, text };
+      } catch (e) {
+        return { ok: res.ok, status: res.status, json: null, text };
+      }
+    } catch (err) {
+      clearTimeout(id);
+      throw err;
+    }
+  }
+
+  // 從各種常見回傳格式中抽出生成的文字
+  function extractGenerated(data, fallback) {
+    if (!data) return fallback || '';
+    if (typeof data === 'string') return data;
+    // 常見欄位順序：outputPreview, output, result, text, choices.
+    const candidates = [
+      data.outputPreview, data.output, data.result, data.text,
+      data.generated_text, // sometimes
+      (data.choices && data.choices[0] && (data.choices[0].message?.content || data.choices[0].text)),
+      (data.choices && data.choices[0] && data.choices[0].delta && data.choices[0].delta.content)
+    ];
+    for (const c of candidates) {
+      if (c && typeof c === 'string' && c.trim()) return c;
+    }
+    // nested result object
+    if (data.result && typeof data.result === 'object') {
+      return (data.result.output || data.result.text) || fallback || '';
+    }
+    return fallback || '';
+  }
+
+  // 將原始 prompt 與生成結果合併成最終要顯示的文字
+  // 版本 A：如果有生成內容就只顯示生成內容，否則顯示原始 prompt
+  function mergeOriginalWithGenerated(original, generated) {
+    const gen = (generated || '').trim();
+    const orig = (original || '').trim();
+    if (gen) return gen;
+    return orig;
+  }
+
+
+  // ---------- 主要功能：送 prompt 給後端（先 pipeline，失敗再用 osaurus） ----------
+  async function createNarrativeAndUpdateScene11() {
+    try {
+      console.log('[s10] createNarrativeAndUpdateScene11 invoked');
+      if (!inputEl || !sealedEl) {
+        console.error('[s10] required DOM elements missing');
+        setStatus('前端缺少必要元素', true);
+        return;
+      }
+
+      const prompt = (inputEl.value || '').trim();
+      if (!prompt) {
+        setStatus('請先在文字框輸入 prompt 或故事起點', true);
+        return;
+      }
+
+      disableSignBtn();
+      setStatus('呼叫後端（pipeline）…');
+
+      // 1) 先嘗試 pipeline（retrieval + generation）
+      try {
+        const pipelineUrl = API_BASE + PIPELINE_PATH;
+        console.log('[s10] POST pipeline', pipelineUrl, { prompt });
+        const p = await fetchWithTimeout(pipelineUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, k: 3, contractHint: 'Any' })
+        }, TIMEOUT_MS);
+
+        console.log('[s10] pipeline response', p);
+        if (!p.ok) {
+          // 若後端回 4xx/5xx，丟錯誤至 fallback
+          throw new Error('pipeline non-2xx: ' + p.status + ' text:' + p.text);
+        }
+
+        const gen = extractGenerated(p.json || p.text, prompt);
+        const finalText = mergeOriginalWithGenerated(prompt, gen);
+        // 使用 textContent 避開 XSS 風險
+        sealedEl.textContent = finalText;
+        setStatus('已生成（pipeline）');
+        showScene(11);
+        return;
+      } catch (pipelineErr) {
+        console.warn('[s10] pipeline error -> fallback to osaurus', pipelineErr);
+        setStatus('pipeline 失敗，改用 osaurus…', true);
+      }
+
+      // 2) fallback: osaurus chat（僅 generation）
+      try {
+        const osUrl = API_BASE + OSAURUS_PATH;
+        console.log('[s10] POST osaurus', osUrl, { prompt });
+        const o = await fetchWithTimeout(osUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, contextDocs: [] })
+        }, TIMEOUT_MS);
+
+        console.log('[s10] osaurus response', o);
+        if (!o.ok) {
+          throw new Error('osaurus non-2xx: ' + o.status + ' text:' + o.text);
+        }
+
+        const gen2 = extractGenerated(o.json || o.text, prompt);
+        const finalText2 = mergeOriginalWithGenerated(prompt, gen2);
+        sealedEl.textContent = finalText2;
+        setStatus('已生成（osaurus）');
+        showScene(11);
+        return;
+      } catch (osErr) {
+        console.error('[s10] osaurus fallback error', osErr);
+        // 最後 fallback：顯示使用者原始 prompt
+        sealedEl.textContent = prompt;
+        setStatus('生成失敗 — 顯示原始文字（請檢查後端或模型）', true);
+        showScene(11);
+        return;
+      }
+    } finally {
+      enableSignBtn();
+    }
+  }
+
+  // ---------- 綁定事件（讓 UI 可用） ----------
+  function bindEvents() {
+    // signBtn（div.seal）：綁定 click/pointerdown/touchend
+    if (signBtn) {
+      ['click', 'pointerdown', 'touchend'].forEach(ev => {
+        signBtn.addEventListener(ev, (e) => {
+          if (e.preventDefault) e.preventDefault();
+          console.log('[s10] signBtn event', ev);
+          createNarrativeAndUpdateScene11();
+        }, { passive: false });
+      });
+    } else {
+      // delegation fallback：監聽 document 上 class="seal" 的點擊
+      document.addEventListener('click', (e) => {
+        const t = e.target && e.target.closest && e.target.closest('.seal');
+        if (t) {
+          console.log('[s10] delegated .seal click');
+          createNarrativeAndUpdateScene11();
+        }
+      });
+    }
+
+    // 支援 Ctrl/Cmd + Enter 從 textarea 送出
+    if (inputEl) {
+      inputEl.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          createNarrativeAndUpdateScene11();
+        }
+      });
+    }
+
+    // waxSeal 點擊（如果有 scene12 會跳到 scene12，否則回 scene10）
+    if (waxSeal) {
+      waxSeal.addEventListener('click', () => {
+        const has12 = !!(document.querySelector('[data-scene="12"]') || document.getElementById('scene12') || document.getElementById('12'));
+        if (has12) showScene(12); else showScene(10);
+      });
+      waxSeal.style.cursor = 'pointer';
+    }
+  }
+
+  try {
+    bindEvents();
+    console.log('[s10] events bound');
+  } catch (e) {
+    console.error('[s10] bindEvents error', e);
+  }
+
+  // 頁面載入時，若沒有 .scene.active，則顯示 scene10（保險）
+  window.addEventListener('load', () => {
+    const anyActive = document.querySelector('.scene.active');
+    if (!anyActive) showScene(10);
+  });
+
+  // debug helper（可在 Console 用 window._s10.create() 測試）
+  window._s10 = {
+    create: createNarrativeAndUpdateScene11,
+    showScene
+  };
+
+})();

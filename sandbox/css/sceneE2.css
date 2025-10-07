@@ -1,0 +1,16 @@
+#sceneE2 {
+  background: #000;
+  color: #fff;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font-family: 'Manrope', sans-serif;
+  text-align: center;
+}
+.line {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all .8s ease;
+}
+.line.show {
+  opacity: 1;
+  transform: translateY(0);
+}

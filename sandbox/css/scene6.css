@@ -1,0 +1,58 @@
+/* scene6.css */
+
+/* Scene 6 specific styles */
+#scene6 {
+    background-image: url("../assets/img/background6.PNG"); 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    justify-content: flex-end; /* 將內容放置在底部 */
+    align-items: center;
+}
+
+/* 其他場景的按鈕樣式保持不變 */
+/* 只有在 #scene6 內的 .btn 才會應用這些位置屬性 */
+#scene6 .btn {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+}
+
+.character {
+    width: 200px;
+    height: 300px;
+    background-image: url('../assets/img/wounded_soldier.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    position: absolute;
+    bottom: 50px;
+    left: 20%;
+    transform: translateX(-50%);
+    animation: fadeIn 1s ease-in-out;
+}
+
+.dialogue-box {
+    width: 60%;
+    padding: 20px;
+    margin-bottom: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #d4a574;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(212, 165, 116, 0.5);
+    color: #e0e0e0;
+    font-family: 'Manrope', sans-serif;
+    position: relative;
+    text-align: center;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.dialogue-box p {
+    font-size: 1.1em;
+    line-height: 1.5;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

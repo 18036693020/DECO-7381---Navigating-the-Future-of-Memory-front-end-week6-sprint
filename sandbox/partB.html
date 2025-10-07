@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>The Memory Therapist — Part B</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/partB-overrides.css" />
+  <link rel="stylesheet" href="css/scene6.css" />
+  <link rel="stylesheet" href="css/scene7.css" />
+  <link rel="stylesheet" href="css/scene8.css" />
+  <link rel="stylesheet" href="css/scene10.css" />
+  <link rel="stylesheet" href="css/scene11.css" />
+</head>
+<body>
+  <main role="main">
+    <!-- Scene 6 -->
+    <section id="scene6" class="scene scene6 therapy-room" role="region" aria-labelledby="scene6-title">
+      <h2 id="scene6-title" class="visually-hidden">Scene 6 — Client Appears</h2>
+      <button type="button" class="exit-btn" data-action="exit-session">EXIT</button>
+      <div class="dialogue-box" role="status" aria-live="polite">Session begins soon.</div>
+      <button type="button" class="btn" id="beginSessionBtn" aria-label="Begin session">Begin Session</button>
+      <div class="character" aria-hidden="true"></div>
+    </section>
+
+    <!-- Scene 7 -->
+    <section id="scene7" class="scene scene7" role="region" aria-labelledby="scene7-title">
+      <h2 id="scene7-title" class="visually-hidden">Scene 7 — Mission Objectives</h2>
+      <div class="parchment-scroll-container" role="presentation">
+        <div class="parchment-content" role="document">
+          <p
+            id="typingText"
+            aria-live="polite"
+            data-text="Group task:\n1. Lift his happiness\n2. Keep sadness steady\n3. Calm his anxiety"
+          >Your mission details will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 8 -->
+    <section id="scene8" class="scene scene8 therapy-room" role="region" aria-labelledby="scene8-title">
+      <h2 id="scene8-title" class="visually-hidden">Scene 8 — Your Task</h2>
+      <div class="parchment-container" role="presentation">
+        <button
+          type="button"
+          id="taskBtn"
+          class="task-btn hidden"
+          aria-haspopup="dialog"
+          aria-controls="missionPopup"
+        >Task</button>
+
+        <section
+          id="missionPopup"
+          class="popup hidden"
+          role="dialog"
+          aria-labelledby="missionTitle"
+          aria-modal="true"
+        >
+          <button type="button" class="close-btn" data-action="close-mission" aria-label="Close mission popup">&times;</button>
+          <div class="popup-content">
+            <h3 id="missionTitle">Group task</h3>
+            <div class="task-list" role="list">
+              <p role="listitem">1. Lift his happiness</p>
+              <p role="listitem">2. Keep sadness steady</p>
+              <p role="listitem">3. Calm his anxiety</p>
+            </div>
+            <button
+              type="button"
+              class="btn"
+              data-action="acknowledge-mission"
+              aria-controls="yourTaskPopup"
+            >NOTED</button>
+          </div>
+        </section>
+
+        <section
+          id="yourTaskPopup"
+          class="popup hidden"
+          role="dialog"
+          aria-labelledby="yourTaskTitle"
+          aria-modal="true"
+        >
+          <button type="button" class="close-btn" data-action="close-your-task" aria-label="Close your task popup">&times;</button>
+          <div class="popup-content">
+            <h3 id="yourTaskTitle">Your task</h3>
+            <p><strong>You are responsible for the first 5 years.</strong></p>
+            <p>Please collaborate with the other therapists at this stage to achieve this instruction. Choices made by other therapists in different phases may also affect this outcome.</p>
+            <button
+              type="button"
+              class="btn"
+              id="notedButton"
+              data-action="complete-task"
+            >NOTED</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Scene 10 -->
+    <section id="scene10" class="scene" role="region" aria-labelledby="scene10-title">
+      <h2 id="scene10-title" class="visually-hidden">Scene 10 — Narrative</h2>
+      <button type="button" class="exit-btn" data-action="exit-narrative">EXIT</button>
+      <article class="parchment" aria-label="Narrative editor">
+        <header>
+          <h3>The Client:<br />The Wounded Soldier</h3>
+        </header>
+        <div>
+          <label for="narrativeInput" class="visually-hidden">Narrative input</label>
+          <textarea id="narrativeInput" class="text-box" placeholder="User changes the narrative" rows="10">Since Mei can remember, her parents have been working long-term for a multinational AI company. Although their high salaries supported the household, they left behind an empty home and long periods of absence. After school, Mei often came home to a silent living room; her only companionship came from
+            [[the virtual gaming world — teaming up with anonymous players on adventures; the online community gave her a sense of belonging, creating a warmth that stood in sharp contrast to her real life.]]
+            Over time, she found herself increasingly dependent on online interactions, [[gradually blurring the line between authentic emotional connection and virtual contact.]]
+            This gap planted seeds of loneliness and anxiety during her development, and it also affected her trust in and expectations of interpersonal relationships.</textarea>
+        </div>
+        <footer>
+          <button id="signBtn" type="button" class="seal" aria-label="Sign narrative">
+            <span class="seal-text">SIGN</span>
+          </button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Scene 11 -->
+    <section id="scene11" class="scene" role="region" aria-labelledby="scene11-title">
+      <h2 id="scene11-title" class="visually-hidden">Scene 11 — Finale</h2>
+      <button type="button" class="exit-btn" data-action="exit-finale">EXIT</button>
+      <article class="parchment" aria-label="Sealed narrative">
+        <h3>The Client: The Wounded Soldier</h3>
+        <div id="sealedText" class="text-box" aria-live="polite">Signed narrative will appear here.</div>
+        <button id="waxSeal" type="button" aria-label="Seal and continue">Next</button>
+      </article>
+    </section>
+  </main>
+
+  <script>window.API_BASE = 'http://localhost:3001';</script>
+  <script src="js/main.js" defer></script>
+  <script src="js/main-partB.js" defer></script>
+  <script src="js/s6.js" defer></script>
+  <script src="js/s7.js" defer></script>
+  <script src="js/s8.js" defer></script>
+  <script src="js/s10.js" defer></script>
+  <script src="js/s11.js" defer></script>
+</body>
+</html>

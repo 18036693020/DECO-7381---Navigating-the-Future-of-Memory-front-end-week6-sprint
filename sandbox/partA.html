@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Memory Therapist</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+  <!-- 外部樣式（根目錄版本） -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/scene1.css">
+  <link rel="stylesheet" href="css/scene2.css">
+  <link rel="stylesheet" href="css/scene3.css">
+  <link rel="stylesheet" href="css/scene5.css">
+
+</head>
+<body>
+
+
+  <main role="main">
+    <!-- Scene 1 -->
+    <section id="scene1" class="scene scene1 active" role="region" aria-labelledby="scene1-title">
+      <h1 id="scene1-title">The Memory Therapist</h1>
+
+      <form
+        id="playerNameForm"
+        class="scene1-form"
+        aria-labelledby="scene1-title playerNameLabel"
+      >
+        <label id="playerNameLabel" class="visually-hidden" for="playerName">Player name</label>
+        <input
+          id="playerName"
+          name="playerName"
+          type="text"
+          placeholder="Enter your name for the game!"
+          maxlength="20"
+        />
+        <button type="button" class="btn" id="s1NextBtn">Continue</button>
+      </form>
+    </section>
+
+    <!-- Scene 2 -->
+    <section id="scene2" class="scene" role="region" aria-labelledby="scene2-title">
+      <h2 id="scene2-title" class="visually-hidden">Scene 2 — Greeting</h2>
+
+      <article id="introArticle" aria-label="Introduction">
+        <p id="greetingText" class="typewriter">
+          Hello, <span id="playerNameDisplay">Therapist</span>.<br />Welcome to The Memory Clinic.
+        </p>
+      </article>
+    </section>
+
+    <!-- Scene 3 -->
+    <section id="scene3" class="scene scene3" role="region">
+    <div class="cards-container" role="list">
+
+      <!-- 卡片 1 -->
+      <article class="memory-card" role="listitem">
+        <div class="card">
+          <!-- 正面 -->
+          <div class="card-face card-front" aria-hidden="true">
+            <img src="assets/img/Right.svg" alt="Front: Right" />
+          </div>
+          <!-- 背面 -->
+          <div class="card-face card-back">
+            <img src="assets/img/RightBack.svg" alt="Back: Right" />
+          </div>
+        </div>
+      </article>
+
+      <!-- 卡片 2 -->
+      <article class="memory-card" role="listitem">
+        <div class="card">
+          <!-- 正面 -->
+          <div class="card-face card-front" aria-hidden="true">
+            <img src="assets/img/Resource.svg" alt="Front: Resource" />
+          </div>
+          <!-- 背面 -->
+          <div class="card-face card-back">
+            <img src="assets/img/ResourceBack.svg" alt="Back: Resource" />
+          </div>
+        </div>
+      </article>
+
+      <!-- 卡片 3 -->
+      <article class="memory-card" role="listitem">
+        <div class="card">
+          <!-- 正面 -->
+          <div class="card-face card-front" aria-hidden="true">
+            <img src="assets/img/Responsibility.svg" alt="Front: Responsibility" />
+          </div>
+          <!-- 背面 -->
+          <div class="card-face card-back">
+            <img src="assets/img/ResponsibilityBack.svg" alt="Back: Responsibility" />
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+  
+
+      <!-- Overlay structure（語意就緒；行為由未來 JS 接手） -->
+      <section
+        id="s3Overlay"
+        class="s3-overlay"
+        role="dialog"
+        aria-labelledby="s3-dialog-title"
+        aria-modal="true"
+        aria-hidden="true"
+      >
+        <div class="dialogue-box">
+          <p id="s3-dialog-title">
+            <strong>Now tell me</strong><br />Are you ready to start your journey?
+          </p>
+          <button type="button" class="btn" id="s3ReadyBtn" aria-label="Confirm ready">Ready</button>
+        </div>
+        <div class="character" aria-hidden="true"></div>
+      </section>
+    </section>
+
+    <!-- Scene 5 -->
+    <section id="scene5" class="scene" role="region" aria-labelledby="scene5-title">
+      <h2 id="scene5-title" class="visually-hidden">Scene 5 — Loading</h2>
+
+      <article aria-label="Waiting" class="loading-content">
+        <div class="hourglass-container" aria-hidden="true"></div>
+        <p class="loading-text">Other therapists are gathering…</p>
+      </article>
+    </section>
+  </main>
+
+    <!-- 之後再看要不要加
+  <footer role="contentinfo">
+    <p>&copy; DECO7381 Project</p>
+  </footer>
+  -->
+  
+    <script src="js/main.js" defer></script>
+    <script src="js/s1.js"></script>
+    <script src="js/s3.js"></script>
+    <script src="js/s5.js"></script>
+
+</body>
+</html>

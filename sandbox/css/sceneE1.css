@@ -1,0 +1,10 @@
+#sceneE1 {
+  background: url("../assets/img/desk_background_clean_3.png") center/cover no-repeat;
+  display: flex; align-items: center; justify-content: center;
+}
+.scroll-text {
+  width: 60%;
+  font-family: 'Cinzel', serif;
+  color: #2b2b2b;
+  line-height: 1.6;
+}
